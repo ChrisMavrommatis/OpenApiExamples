@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.OpenApi;
 using OpenApiExamples.Abstractions;
 using OpenApiExamples.Models;
@@ -23,12 +24,26 @@ internal class RequestExamplesOperationTransformer : IOpenApiOperationTransforme
             return;
         }
 
+        // An endpoint that takes no body, such as a GET, has no request body in the document.
+        var requestContent = operation.RequestBody?.Content;
+        if (requestContent is null)
+        {
+            context.ApplicationServices
+                .GetRequiredService<ILogger<RequestExamplesOperationTransformer>>()
+                .LogWarning(
+                    "Endpoint {Method} {Path} has a request example but no request body. Skipping example.",
+                    context.Description.HttpMethod,
+                    context.Description.RelativePath
+                );
+            return;
+        }
+
         var examplesWriter = context.ApplicationServices
             .GetRequiredService<IOpenApiExamplesWriter>();
 
         foreach (var item in metadata)
         {
-            if (!operation.RequestBody.Content.TryGetValue(item.ContentType, out var content))
+            if (!requestContent.TryGetValue(item.ContentType, out var content))
             {
                 continue;
             }

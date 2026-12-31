@@ -27,12 +27,12 @@ internal class ResponseExamplesOperationTransformer : IOpenApiOperationTransform
 
         foreach (var item in metadata)
         {
-            if (!operation.Responses.TryGetValue(item.StatusCode, out var response))
+            if (operation.Responses?.TryGetValue(item.StatusCode, out var response) is not true)
             {
                 continue;
             }
 
-            if (!response.Content.TryGetValue(item.ContentType, out var content))
+            if (response?.Content?.TryGetValue(item.ContentType, out var content) is not true)
             {
                 continue;
             }

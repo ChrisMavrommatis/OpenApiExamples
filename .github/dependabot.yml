@@ -4,10 +4,9 @@ updates:
   #
   # **The test project's packages are grouped**, minor and patch together. Nothing downstream sees them.
   #
-  # **The two library packages are deliberately not in any group**, so each arrives in a pull request of its
-  # own. This is a library, so its floors become every consumer's floors, and the Microsoft.OpenApi pin is
-  # there to clear an advisory rather than to track a version. A grouped bump would hide that decision
-  # inside a pull request full of test-package churn. Read the pin's reasoning before merging either one.
+  # **The library's own package, Microsoft.AspNetCore.OpenApi, is deliberately not in any group**, so it
+  # arrives in a pull request of its own. This is a library, so its floor becomes every consumer's floor. A
+  # grouped bump would hide that decision inside a pull request full of test-package churn.
   #
   # **The sample's packages are grouped with the tests.** They are a renderer and a UI, nothing downstream
   # sees them, and they must not dilute the one-PR-per-library-package signal above.

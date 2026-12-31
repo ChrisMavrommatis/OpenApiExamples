@@ -11,6 +11,20 @@ release body, so write these entries for the people using the package, not for t
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-31
+
+### 🛠️ Fixed
+
+- **A request example on an endpoint with no request body no longer breaks the document.** Adding
+  `RequestExample` to a `GET`, for instance, made the whole OpenAPI document return a 500. The example is now
+  skipped with a warning in the log.
+
+### 🔀 Changed
+
+- `Microsoft.AspNetCore.OpenApi` raised to `10.0.15`, which brings `Microsoft.OpenApi` `2.13.0` with it.
+- `Microsoft.OpenApi` is no longer referenced directly. `Microsoft.AspNetCore.OpenApi` now asks for a safe
+  version itself.
+
 ## [1.2.0] - 2026-08-31
 
 ### 🔀 Changed

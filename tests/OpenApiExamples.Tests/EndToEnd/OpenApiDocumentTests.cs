@@ -166,6 +166,25 @@ public class OpenApiDocumentTests
     }
 
     [Fact]
+    public async Task RequestExample_OnAnEndpointWithNoRequestBody_IsSkippedWithoutFailingTheDocument()
+    {
+        // A GET has no request body in the document at all. Up to 1.2.0 this returned a 500 for the whole document.
+        var document = await TestApp.GenerateDocumentAsync(app =>
+            app.MapGet("/widgets", () => TypedResults.Ok(new Widget { Id = 1, Name = "box" }))
+                .RequestExample<SingleWidgetExample>("application/json")
+                .ResponseExample<SingleWidgetExample>(200, "application/json")
+        );
+
+        var operation = document.GetProperty("paths").GetProperty("/widgets").GetProperty("get");
+        Assert.False(operation.TryGetProperty("requestBody", out _));
+
+        // The rest of the operation still gets its examples.
+        Assert.True(
+            document.ResponseContent("/widgets", "200", "application/json").TryGetProperty("example", out _)
+        );
+    }
+
+    [Fact]
     public async Task ProviderImplementingNeitherInterface_IsLoggedAndSkipped()
     {
         // The typed extension methods constrain T, so reaching this branch means hand-attached metadata -
