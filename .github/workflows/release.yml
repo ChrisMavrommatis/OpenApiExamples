@@ -8,7 +8,7 @@ run-name: Release v${{ inputs.version }}
 #
 # The release body is read from CHANGELOG.md, so the section for this version has to exist and say
 # something before dispatching. Before you dispatch: rename `## [Unreleased]` to the version, open a fresh
-# empty Unreleased above it, bump <Version> in the csproj, and push both to main.
+# empty Unreleased above it, bump <Version> in the csproj, and merge both to main in a pull request.
 #
 # Renaming this file breaks publishing. The nuget.org trusted publishing policy matches on the filename.
 
