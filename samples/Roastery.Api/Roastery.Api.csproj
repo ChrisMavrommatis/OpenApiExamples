@@ -15,7 +15,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Scalar.AspNetCore" Version="2.21.0" />
+        <PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
         <!-- The UI only. The document still comes from Microsoft.AspNetCore.OpenApi. -->
         <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
         <ProjectReference Include="..\..\src\OpenApiExamples\OpenApiExamples.csproj" />
